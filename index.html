@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адміністрування Cisco IOS та Основи Мережевих Технологій</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h1.chapter-title {
+            font-size: 3rem;
+            color: #003366;
+            border-bottom: 4px solid #003366;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        h2 {
+            color: #0055a5;
+            border-left: 5px solid #0055a5;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #444;
+            margin-top: 20px;
+        }
+        ul, ol {
+            margin-bottom: 20px;
+        }
+        code {
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #d63384;
+        }
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+
+        img {
+            display: cover;
+            width: 100%;
+            background-color: #ddd;
+            border: 1px solid #999;
+            margin: 10px 0 0;
+            object-fit: contain;
+        }
+		/* Стилі для таблиці */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 0.9em;
+            min-width: 400px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        table thead tr {
+            background-color: #009879;
+            color: #ffffff;
+            text-align: left;
+            font-weight: bold;
+        }
+        table th, table td {
+            padding: 12px 15px;
+            border: 1px solid #dddddd;
+            vertical-align: top;
+        }
+        table tbody tr {
+            border-bottom: 1px solid #dddddd;
+        }
+        table tbody tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+        table tbody tr:last-of-type {
+            border-bottom: 2px solid #009879;
+        }
+        table strong {
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+    </header>
+
+    <h1 class="chapter-title">Розділ 1,2: Вступ, адміністрування Cisco</h1>
+
+    <h2>Вступ до Курсу</h2>
+    <p>Цей курс розроблений для того, щоб навчити студентів від початківця до компетентного адміністратора Cisco IOS. Він зосереджений на методології "навчання через практику", використовуючи практичний підхід для освоєння адміністративних конфігурацій, управління пристроями та протоколів маршрутизації. Навчальна програма охоплює все, від базового посилення захисту пристроїв до складних протоколів управління, таких як NTP, DNS, DHCP і TFTP, а також процедури відновлення пароля та основи маршрутизації.</p>
+
+    <h2>Налаштування Лабораторного Середовища</h2>
+    <p>Успіх у цьому курсі залежить від правильно налаштованого лабораторного середовища. Основним інструментом є <strong>Cisco Packet Tracer</strong>.</p>
+    <ul>
+        <li><strong>Чому Packet Tracer?</strong> Це безкоштовний, потужний інструмент мережевого моделювання, розроблений для студентів рівня CCNA. Він використовує "спрощену" версію Cisco IOS, дозволяючи виконувати конфігурацію без дорогого фізичного обладнання.</li>
+        <li><strong>Процес Встановлення:</strong>
+            <ul>
+                <li><strong>Windows/Linux:</strong> Завантажуйте безпосередньо з веб-сайту Cisco NetAcad після створення безкоштовного облікового запису.</li>
+                <li><strong>Користувачі Mac:</strong> Оскільки Packet Tracer створений переважно для Windows/Linux, користувачам Mac радимо використовувати віртуалізаційне програмне забезпечення.
+                    <ul>
+                        <li><strong>VMware Fusion:</strong> Платний варіант, який часто використовується у корпоративних центрах обробки даних.</li>
+                        <li><strong>Oracle VirtualBox:</strong> Безкоштовна альтернатива.</li>
+                    </ul>
+                </li>
+            </ul>
+            <p>Мета полягає в тому, щоб запустити Windows або Linux віртуальну машину для розміщення Packet Tracer.</p>
+        </li>
+    </ul>
+        <img src="2.png" alt="Знімок екрана сторінки встановлення Cisco Packet Tracer на веб-сайті NetAcad із варіантами завантаження для Windows та Linux">
+	
+	<table>
+        <thead>
+            <tr>
+                <th>№ на малюнку</th>
+                <th>Назва інтерфейсу</th>
+                <th>Опис</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><strong>Menu Bar</strong></td>
+                <td>Ця панель надає меню <strong>File</strong>, <strong>Edit</strong>, <strong>Options</strong>, <strong>View</strong>, <strong>Tools</strong>, <strong>Extensions</strong>, <strong>Window</strong> та <strong>Help</strong>. Тут знаходяться базові команди, такі як <strong>Open</strong>, <strong>Save</strong>, <strong>Save as Pkz</strong>, <strong>Print</strong> та <strong>Settings and Preferences</strong>. Ви також знайдете доступ до <strong>Activity Wizard</strong>. Меню <strong>Window</strong> дозволяє входити/виходити з повноекранного режиму та активувати відкриті вікна.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><strong>Main Tool Bar</strong></td>
+                <td>Ця панель надає піктограми-ярлики для найбільш часто використовуваних команд меню.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><strong>Common Tools Bar</strong></td>
+                <td>Ця панель надає доступ до часто використовуваних інструментів робочої області: <strong>Select</strong>, <strong>Inspect</strong>, <strong>Delete</strong>, <strong>Resize Shape</strong>, <strong>Place Note</strong>, <strong>Drawing Palette</strong>, <strong>Add Simple PDU</strong> та <strong>Add Complex PDU</strong>.</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><strong>Logical/Physical Workspace and Navigation Bar</strong></td>
+                <td>Ви можете перемикатися між Фізичною та Логічною робочими областями. У Логічній області ця панель також дозволяє повертатися на попередній рівень кластера, створювати <strong>New Cluster</strong>, <strong>Move Object</strong>, <strong>Set Tiled Background</strong> та <strong>Viewport</strong>. У Фізичній області ця панель дозволяє переміщатися між фізичними розташуваннями, створювати <strong>New City</strong>, <strong>New Building</strong>, <strong>New Closet</strong>, <strong>Move Object</strong>, застосовувати <strong>Grid</strong>, <strong>Set Background</strong> та переходити до <strong>Working Closet</strong>.</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td><strong>Workspace</strong></td>
+                <td>Ця область, де ви створюватимете свою мережу, спостерігатимете за симуляціями та переглядатимете різноманітну інформацію та статистику.</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td><strong>Simulation Bar</strong></td>
+                <td>Ви можете перемикатися між <strong>Realtime Mode</strong> та <strong>Simulation Mode</strong>. Ця панель також надає кнопки <strong>Power Cycle Devices</strong> та <strong>Fast Forward Time</strong>, а також елементи керування <strong>Play Control</strong> та кнопку перемикання <strong>Event List</strong> у режимі симуляції. Вона також містить годинник, що відображає відносний <strong>Time</strong>.</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td><strong>Network Component Box</strong></td>
+                <td>Це поле, де ви вибираєте пристрої та з'єднання для розміщення в робочій області. Воно містить <strong>Device-Type Selection Box</strong> та <strong>Device-Specific Selection Box</strong>. Є поле пошуку, яке дозволяє швидко знайти пристрій. Назва пристрою відображається, коли ви наводите курсор на піктограму пристрою.</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td><strong>Device-Type Selection Box</strong></td>
+                <td>Це поле містить типи пристроїв та з'єднань, доступних у Packet Tracer. <strong>Device-Specific Selection Box</strong> змінюватиметься залежно від вибраного типу пристрою.</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td><strong>Device-Specific Selection Box</strong></td>
+                <td>Це поле, де ви конкретно вибираєте, які пристрої хочете розмістити у своїй мережі та які з'єднання встановити. Тут можуть бути пристрої, які вже застаріли. Є можливість приховати застаріле обладнання в налаштуваннях (Preferences).</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td><strong>User Created Packet Window</strong></td>
+                <td>Це вікно керує пакетами, які ви розміщуєте в мережі під час сценаріїв симуляції. Дивіться розділ "Simulation Mode" для отримання додаткової інформації.</td>
+            </tr>
+        </tbody>
+    </table>
+    <h1 class="chapter-title">Розділ 3: Розуміння Обладнання Cisco</h1>
+
+    <h2>Послідовність Завантаження (Boot Sequence)</h2>
+    <p>Розуміння того, як завантажуються пристрої Cisco, має важливе значення для усунення несправностей та адміністративного контролю. На відміну від стандартного ПК, послідовність завантаження маршрутизатора надає можливості для адміністративного втручання (наприклад, відновлення пароля).</p>
+    <ol>
+        <li><strong>POST (Power On Self Test):</strong> Діагностика для перевірки функціональності апаратного забезпечення (ЦП, пам'ять, інтерфейси).</li>
+        <li><strong>Bootstrap (ROM):</strong> Програма-завантажувач завантажується з <strong>постійної пам'яті (ROM)</strong> для визначення місця розташування ОС.</li>
+        <li><strong>Flash Memory:</strong> Пристрій шукає тут образ Cisco IOS.</li>
+        <li><strong>NVRAM (Non-Volatile RAM):</strong> Пристрій шукає тут файл <code>startup-config</code>.</li>
+        <li><strong>RAM (Random Access Memory):</strong> IOS та конфігурація завантажуються сюди. Це <code>running-config</code>.</li>
+    </ol>
+
+    <h2>Реєстри Конфігурації</h2>
+    <p>Реєстр конфігурації вказує маршрутизатору, як завантажуватися.</p>
+    <ul>
+        <li><strong>0x2102:</strong> Налаштування за замовчуванням. Вказує маршрутизатору завантажувати IOS з Flash та конфігурацію з NVRAM.</li>
+        <li><strong>0x2142:</strong> Налаштування "обходу". Вказує маршрутизатору ігнорувати вміст NVRAM. Використовується для <strong>відновлення пароля</strong>.</li>
+    </ul>
+
+    <h2>Завантаження Маршрутизатора проти Комутатора</h2>
+    <ul>
+        <li><strong>Маршрутизатори:</strong> Якщо конфігурацію не знайдено в NVRAM, маршрутизатор переходить у "Діалог Конфігурації Системи" (режим setup). Рекомендується вводити <code>no</code> та конфігурувати вручну.</li>
+        <li><strong>Комутатори:</strong> Завантажуються безпосередньо в CLI без підказки діалогу налаштування.</li>
+    </ul>
+
+    <h2>Навігація CLI (Інтерфейс Командного Рядка)</h2>
+    <p>Інтерфейс командного рядка (CLI) є ієрархічним:</p>
+    <ul>
+        <li><strong>Режим User EXEC (&gt;):</strong> Обмежені можливості перегляду.</li>
+        <li><strong>Режим Privileged EXEC (#):</strong> Доступ через команду <code>enable</code>. Дозволяє повний доступ для перегляду та управління файлами.</li>
+        <li><strong>Режим Глобальної Конфігурації ((config)#):</strong> Доступ через <code>configure terminal</code>. Використовується для зміни налаштувань пристрою в цілому.</li>
+        <li><strong>Режими Суб-інтерфейсів:</strong> Спеціальні конфігурації для інтерфейсів (<code>config-if</code>) або ліній (<code>config-line</code>).</li>
+    </ul>
+
+    <h3>Ключові Швидкі Клавіші:</h3>
+    <ul>
+        <li><code>Ctrl+Z</code> або <code>end</code>: Повернення до режиму Privileged EXEC з будь-якого місця.</li>
+        <li><code>exit</code>: Повернення на один рівень назад.</li>
+        <li><code>Ctrl+A / Ctrl+E</code>: Перехід на початок/кінець рядка.</li>
+        <li><code>Tab</code>: Автозаповнення команд.</li>
+        <li><code>?</code>: Контекстно-залежна довідка.</li>
+    </ul>
+
+    <h2>Файлові Системи</h2>
+    <ul>
+        <li><strong>Running-Config (RAM):</strong> Енергозалежна. Втрачається при відключенні живлення.</li>
+        <li><strong>Startup-Config (NVRAM):</strong> Енергонезалежна. Збережені конфігурації.</li>
+        <li><strong>Збереження Роботи:</strong> Ви повинні вручну зберегти RAM в NVRAM за допомогою: <code>copy running-config startup-config</code> (або <code>copy run start</code>).</li>
+    </ul>
+
+        <img src="3.png" alt="Діаграма послідовності завантаження маршрутизатора Cisco від POST до завантаження Startup Config у RAM">
+
+    <h1 class="chapter-title">Розділ 4: Базові / Адміністративні Конфігурації Маршрутизатора</h1>
+
+    <h2>Початкове Налаштування Маршрутизатора</h2>
+    <p>Маршрутизатори вимагають певних базових конфігурацій для безпечної та ефективної роботи. На відміну від комутаторів, інтерфейси маршрутизаторів адміністративно вимкнені (down) за замовчуванням.</p>
+
+    <h3>Ключові Конфігурації:</h3>
+    <ul>
+        <li><strong>Ім'я Хоста (Hostname):</strong> Присвоює пристрою унікальне ім'я.
+            <pre><code>Router(config)# hostname Branch_A</code></pre>
+        </li>
+        <li><strong>Налаштування Годинника (Clock Set):</strong> Встановлює час вручну (якщо NTP не використовується). Виконується в режимі Privileged.
+            <pre><code>Router# clock set 10:00:00 1 Jan 2020</code></pre>
+        </li>
+        <li><strong>Відключення Пошуку Доменних Імен (No Domain Lookup):</strong> Запобігає обробці помилок введення як DNS-імен, що блокує консоль під час спроби розділення.
+            <pre><code>Router(config)# no ip domain-lookup</code></pre>
+        </li>
+        <li><strong>Банери (Banners):</strong> Юридичні попередження про несанкціонований доступ.
+            <pre><code>Router(config)# banner motd # Authorized Access Only #</code></pre>
+        </li>
+    </ul>
+
+    <h2>Захист Ліній Управління</h2>
+    <ul>
+        <li><strong>Консольна Лінія:</strong> Захищає фізичний доступ.
+            <pre><code>line console 0
+password [password]
+login (Обов'язково для застосування пароля).
+logging synchronous: Запобігає перериванню набору системними повідомленнями.
+exec-timeout 0 0: Запобігає закінченню часу сеансу (корисно для лабораторій, ризиковано для виробництва).</code></pre>
+        </li>
+        <li><strong>Лінії VTY (Віддалений Доступ):</strong> Захищає Telnet/SSH.
+            <pre><code>line vty 0 4
+password [password]
+login (or login local if using usernames).
+transport input ssh (Обмежує доступ лише до SSH).</code></pre>
+        </li>
+    </ul>
+
+    <h2>Шифрування Паролів</h2>
+    <ul>
+        <li><strong>Service Password Encryption:</strong> Шифрує паролі у файлі конфігурації за допомогою слабкого шифрування Type 7.
+            <pre><code>service password-encryption</code></pre>
+        </li>
+        <li><strong>Enable Secret:</strong> Захищає режим Privileged EXEC за допомогою сильного хешування MD5 (Type 5).
+            <pre><code>enable secret [password]</code></pre>
+        </li>
+    </ul>
+
+    <h2>Конфігурація SSH</h2>
+    <p>SSH є кращим за Telnet завдяки шифруванню. Налаштування вимагає:</p>
+    <ul>
+        <li><strong>Ім'я Хоста та Доменне Ім'я:</strong> <code>ip domain-name cisco.com</code></li>
+        <li><strong>Криптографічні Ключі:</strong> <code>crypto key generate rsa</code> (використовуйте 1024 або 2048 біт).</li>
+        <li><strong>Версія SSH:</strong> <code>ip ssh version 2</code>.</li>
+        <li><strong>Створення Користувача:</strong> <code>username admin privilege 15 secret cisco</code>.</li>
+    </ul>
+
+    <h2>Конфігурація Інтерфейсу</h2>
+    <p>Інтерфейси маршрутизатора мають бути адресовані та увімкнені.</p>
+    <pre><code>interface g0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown (Вмикає інтерфейс).</code></pre>
+
+        <img src=".png" alt="Діаграма топології мережі, що виділяє інтерфейс Management VLAN на комутаторі, який підключається до шлюзу маршрутизатора">
+
+
+    <h1 class="chapter-title">Розділ 5: Базові / Адміністративні Конфігурації Комутатора</h1>
+
+    <h2>Конфігурація Комутатора проти Маршрутизатора</h2>
+    <p>Хоча ядро IOS є однаковим, комутатори функціонують на Рівні 2. За замовчуванням, порти комутатора знаходяться у стані "up" і належать до VLAN 1.</p>
+
+    <h2>Інтерфейс Управління (SVI)</h2>
+    <p>Для віддаленого управління комутатором через SSH/Telnet йому потрібна IP-адреса. Оскільки фізичні порти є Рівнем 2, ми конфігуруємо логічний <strong>Віртуальний Інтерфейс Комутатора (SVI)</strong>.</p>
+    <ul>
+        <li><strong>Команда:</strong>
+            <pre><code>interface vlan 1
+ip address 192.168.1.2 255.255.255.0
+no shutdown</code></pre>
+        </li>
+        <li><strong>Основний Шлюз (Default Gateway):</strong> Оскільки комутатор поводиться як хост для управління, йому потрібен шлюз для відповіді на трафік управління з інших підмереж.
+            <pre><code>ip default-gateway 192.168.1.1</code></pre>
+        </li>
+    </ul>
+
+    <h2>Ущільнення Захисту Пристрою (Device Hardening)</h2>
+    <p>Найкращі практики безпеки вимагають, щоб невикористовувані порти не залишалися у VLAN за замовчуванням (VLAN 1).</p>
+    <ul>
+        <li><strong>Процедура:</strong> Створіть VLAN "Чорна Діра" або "Різне" (наприклад, VLAN 99). Перемістіть усі невикористовувані порти до цієї VLAN і вимкніть їх.
+            <pre><code>interface range f0/5 - 24
+switchport access vlan 99
+shutdown</code></pre>
+        </li>
+    </ul>
+
+    <h2>Виявлення Сусідів</h2>
+    <ul>
+        <li><strong>CDP (Cisco Discovery Protocol):</strong> Власний протокол Cisco. Увімкнений за замовчуванням. Показує безпосередньо підключених сусідів Cisco.</li>
+        <li><strong>LLDP (Link Layer Discovery Protocol):</strong> Галузевий стандарт. Повинен бути увімкнений за допомогою <code>lldp run</code>.</li>
+    </ul>
+
+        <img src="5.png" alt="Діаграма топології мережі, що виділяє інтерфейс Management VLAN на комутаторі, який підключається до шлюзу маршрутизатора">
+
+    <h1 class="chapter-title">Розділ 6: Мережевий Зв'язок</h1>
+
+    <h2>Основи Маршрутизації</h2>
+    <p>Маршрутизатори пересилають пакети між мережами на основі IP-адресації Рівня 3. Вони не пересилають широкомовний трафік. Таблиця маршрутизації — це мозок маршрутизатора, заповнений:</p>
+    <ul>
+        <li><strong>Connected Routes (C):</strong> Додаються автоматично, коли інтерфейс налаштований та активний.</li>
+        <li><strong>Static Routes (S):</strong> Вводяться адміністратором вручну.</li>
+        <li><strong>Dynamic Routes (R/D/O):</strong> Отримані через протоколи, такі як RIP, OSPF або EIGRP.</li>
+    </ul>
+
+    <h2>Статична Маршрутизація</h2>
+    <p>Статичні маршрути є безпечними та мають низькі накладні витрати, але не масштабуються.</p>
+    <ul>
+        <li><strong>Синтаксис:</strong> <code>ip route [Destination_Network] [Subnet_Mask] [Next_Hop_IP or Exit_Interface]</code></li>
+        <li><strong>Приклад:</strong> <code>ip route 192.168.2.0 255.255.255.0 10.0.0.2</code></li>
+    </ul>
+
+    <h2>Маршрутизація за Замовчуванням (Gateway of Last Resort)</h2>
+    <p>Використовується, коли конкретний маршрут до призначення невідомий. Він створює шлях "перехоплення всіх", який зазвичай вказує на провайдера.</p>
+    <ul>
+        <li><strong>Синтаксис:</strong> <code>ip route 0.0.0.0 0.0.0.0 [Next_Hop_IP]</code></li>
+    </ul>
+
+    <h2>Динамічна Маршрутизація: RIPv2</h2>
+    <p>Routing Information Protocol версії 2 (RIP) — це протокол вектору відстані.</p>
+    <ul>
+        <li><strong>Метрика:</strong> Кількість переходів (Макс. 15 переходів).</li>
+        <li><strong>Адміністративна Відстань:</strong> 120.</li>
+        <li><strong>Конфігурація:</strong>
+            <pre><code>router rip
+version 2 (Підтримка VLSM/бескласової адресації).
+no auto-summary (Запобігає узагальненню підмереж до меж класів).
+network [Network_ID] (Оголошує підключені мережі).</code></pre>
+        </li>
+        <li><strong>Пасивні Інтерфейси (Passive Interfaces):</strong> <code>passive-interface g0/0</code>. Запобігає широкомовній розсилці оновлень маршрутизації в локальну мережу, де немає інших маршрутизаторів, підвищуючи безпеку та економлячи пропускну здатність.</li>
+        <li><strong>Оголошення Маршруту За Замовчуванням (Default Information Originate):</strong> Поширює статичний маршрут за замовчуванням на інші маршрутизатори через оновлення RIP: <code>default-information originate</code>.</li>
+    </ul>
+
+        <img src="6.png" alt="Діаграма, що показує три маршрутизатори, підключені через послідовні лінії, зі Статичними Маршрутами та Маршрутами За Замовчуванням, позначеними стрілками">
+
+    <h1 class="chapter-title">Розділ 7: Протоколи Адміністрування Мережевих Пристроїв</h1>
+
+    <h2>Управління Пристроями</h2>
+    <p>Ефективні мережі покладаються на централізовані служби, а не на локальну конфігурацію на кожному пристрої.</p>
+
+    <h2>NTP (Протокол Мережевого Часу)</h2>
+    <p>Синхронізує годинники на всіх мережевих пристроях. Критично важливий для аналізу журналів і кореляції безпеки.</p>
+    <ul>
+        <li><strong>Конфігурація:</strong> <code>ntp server [IP_Address]</code>.</li>
+        <li><strong>Перевірка:</strong> <code>show ntp status</code>.</li>
+    </ul>
+
+    <h2>TFTP (Протокол Тривіальної Передачі Файлів)</h2>
+    <p>Простий протокол на основі UDP, який використовується для резервного копіювання конфігурацій та образів IOS.</p>
+    <ul>
+        <li><strong>Резервна Копія Конфігурації:</strong> <code>copy running-config tftp</code>. Потрібна IP-адреса TFTP-сервера та цільове ім'я файлу.</li>
+        <li><strong>Відновлення Конфігурації:</strong> <code>copy tftp running-config</code>. Зверніть увагу, що "об'єднання" конфігурації в running-config дозволяє негайну роботу без перезавантаження, але повне відновлення часто вимагає <code>copy tftp startup-config</code> з подальшим перезавантаженням.</li>
+    </ul>
+
+    <h2>DHCP (Протокол Динамічної Конфігурації Хостів)</h2>
+    <p>Маршрутизатори можуть функціонувати як DHCP-сервери.</p>
+    <ul>
+        <li><strong>Виключення:</strong> Завжди спочатку виключайте статичні IP-адреси (сервери, інтерфейси маршрутизатора), щоб уникнути конфліктів.
+            <pre><code>ip dhcp excluded-address 192.168.1.1 192.168.1.10</code></pre>
+        </li>
+        <li><strong>Налаштування Пулу:</strong>
+            <pre><code>ip dhcp pool LAN_POOL
+network 192.168.1.0 255.255.255.0
+default-router 192.168.1.1
+dns-server 8.8.8.8</code></pre>
+        </li>
+        <li><strong>DHCP-Ретрансляція (Relay):</strong> Якщо DHCP-сервер знаходиться в іншій підмережі, інтерфейс маршрутизатора, звернений до клієнта, повинен використовувати допоміжну адресу: <code>ip helper-address [DHCP_Server_IP]</code>.</li>
+    </ul>
+
+    <h2>Syslog</h2>
+    <p>Переміщує повідомлення журналів з локального буфера на централізований сервер.</p>
+    <ul>
+        <li><strong>Рівні:</strong> 0 (Аварійний) до 7 (Відлагодження).</li>
+        <li><strong>Конфігурація:</strong> <code>logging host [IP_Address]</code>. Можна вказати рівень важливості (trap) для надсилання: <code>logging trap debugging</code>.</li>
+    </ul>
+
+    <h2>Відновлення Пароля</h2>
+    <p>Використовується, коли втрачено пароль адміністратора.</p>
+    <ol>
+        <li><strong>Фізичний Доступ:</strong> Перезавантажте та надішліть сигнал Break, щоб увійти в ROMMON.</li>
+        <li><strong>Обхід Конфігурації:</strong> Змініть регістр на <code>0x2142</code> (<code>confreg 0x2142</code>).</li>
+        <li><strong>Перезавантаження:</strong> Пристрій завантажується з чистою конфігурацією.</li>
+        <li><strong>Відновлення:</strong> Увійдіть у привілейований режим, завантажте стару конфігурацію (<code>copy start run</code>), змініть пароль, скиньте регістр на <code>0x2102</code> та збережіть.</li>
+    </ol>
+
+        <img src="7.jpg" alt="Концептуальна діаграма централізованого сервера Syslog та TFTP, що збирає дані з кількох мережевих пристроїв">
+
+    <h1 class="chapter-title">Розділ 8,9: Основи Мережевих Технологій</h1>
+
+    <h2>Що таке Мережа?</h2>
+    <p>Мережа з'єднує пристрої (ПК, телефони, принтери) для обміну даними та ресурсами за допомогою комутаторів, маршрутизаторів та кабелів.</p>
+
+    <h2>Типи Мереж</h2>
+    <ul>
+        <li><strong>LAN (Локальна Мережа):</strong> Обмежена невеликою географічною областю (будинок, офіс). Керується локально. Висока швидкість.</li>
+        <li><strong>WAN (Глобальна Мережа):</strong> Охоплює великі відстані. З'єднує LAN через провайдера.</li>
+    </ul>
+
+    <h2>Логіка Комутації</h2>
+    <ul>
+        <li><strong>Рівень 1 (Хаби/Концентратори):</strong> "Німі" пристрої. Дані, що надходять в один порт, розсилаються всім іншим. Напівдуплекс. Високий ризик колізій.</li>
+        <li><strong>Рівень 2 (Комутатори/Світчі):</strong> "Розумні" пристрої. Вони вивчають <strong>MAC-адреси</strong> і зберігають їх у таблиці CAM (Content Addressable Memory). Вони пересилають трафік лише до конкретного порту призначення (Unicast). Повнодуплекс.</li>
+    </ul>
+
+    <h2>Домени</h2>
+    <ul>
+        <li><strong>Домен Колізій (Collision Domain):</strong> Сегмент, де пакети даних можуть зіткнутися.
+            <ul>
+                <li><strong>Хаб:</strong> 1 Домен Колізій для всього пристрою.</li>
+                <li><strong>Комутатор:</strong> Кожен порт є окремим Доменом Колізій (Мікросегментація).</li>
+            </ul>
+        </li>
+        <li><strong>Домен Широкомовлення (Broadcast Domain):</strong> Сегмент, куди надходить широкомовний кадр.
+            <ul>
+                <li><strong>Комутатор:</strong> За замовчуванням, весь комутатор є 1 Доменом Широкомовлення.</li>
+                <li><strong>Маршрутизатор:</strong> Кожен інтерфейс на маршрутизаторі блокує широкомовні розсилки; отже, кожен інтерфейс маршрутизатора є <strong>окремим</strong> Доменом Широкомовлення.</li>
+            </ul>
+        </li>
+    </ul>
+
+        <img src="8-9.png" alt="Візуальне порівняння Доменів Колізій та Доменів Широкомовлення на топології, що поєднує Хаби, Комутатори та Маршрутизатори">
+
+    <h1 class="chapter-title">Розділ 10: VLANS (Віртуальні Локальні Мережі)</h1>
+
+    <h2>Огляд</h2>
+    <p>Віртуальні Локальні Мережі (VLAN) логічно розділяють фізичний комутатор на кілька менших доменів широкомовлення.</p>
+    <ul>
+        <li><strong>Переваги:</strong> Покращена безпека (відділи ізольовані), краща продуктивність (менші домени широкомовлення) та організаційна гнучкість.</li>
+        <li><strong>Стан За Замовчуванням:</strong> Усі порти на комутаторі Cisco належать до <strong>VLAN 1</strong> (VLAN за замовчуванням / для управління).</li>
+    </ul>
+
+    <h2>Конфігурація</h2>
+    <ul>
+        <li><strong>Створення VLAN:</strong>
+            <pre><code>vlan 10
+name Sales</code></pre>
+        </li>
+        <li><strong>Призначення Портів (Access Ports):</strong>
+            <pre><code>interface f0/1
+switchport mode access
+switchport access vlan 10</code></pre>
+        </li>
+    </ul>
+
+    <h2>Транкінг (Trunking)</h2>
+    <p>Для передачі трафіку кількох VLAN між комутаторами (або до маршрутизатора) використовується <strong>Транковий канал</strong>.</p>
+    <ul>
+        <li><strong>Протокол:</strong> <strong>802.1Q</strong> (dot1q) є галузевим стандартом маркування. Він додає "тег" до заголовка кадру, ідентифікуючи ID VLAN, коли кадр проходить через транк.</li>
+        <li><strong>Native VLAN (VLAN за Замовчуванням):</strong> Трафік без тега належить до Native VLAN (за замовчуванням це VLAN 1). Рекомендується змінювати його для безпеки.</li>
+        <li><strong>Конфігурація:</strong> <code>switchport mode trunk</code>.</li>
+    </ul>
+
+    <h2>Маршрутизатор-на-палиці (Router-on-a-Stick, Між-VLAN Маршрутизація)</h2>
+    <p>Оскільки VLAN є окремими мережами, пристрої у VLAN 10 не можуть спілкуватися з VLAN 20 без пристрою Рівня 3 (Маршрутизатора).</p>
+    <ul>
+        <li><strong>Метод:</strong> Один фізичний інтерфейс маршрутизатора підключається до транку комутатора. Маршрутизатор створює <strong>Суб-інтерфейси</strong> для кожної VLAN.</li>
+        <li><strong>Конфігурація:</strong>
+            <pre><code>interface g0/0.10
+encapsulation dot1q 10 (Збіг тегу).
+ip address [IP] [Mask].</code></pre>
+        </li>
+    </ul>
+
+        <img src="10.png" alt="Діаграма, що ілюструє процес маркування 802.1Q на транковому каналі між двома комутаторами">
+
+    <h1 class="chapter-title">Розділ 11: Поширені Протоколи</h1>
+
+    <h2>Транспортні Протоколи (Рівень 4)</h2>
+    <p>Додатки покладаються на Рівень 4 для обробки доставки даних.</p>
+    <ul>
+        <li><strong>TCP (Transmission Control Protocol):</strong>
+            <ul>
+                <li><strong>Орієнтований на З'єднання:</strong> Встановлює сеанс за допомогою <strong>3-стороннього рукостискання</strong> (SYN, SYN-ACK, ACK).</li>
+                <li><strong>Надійний:</strong> Використовує порядкові номери та підтвердження. Якщо пакет втрачено, він повторно передається.</li>
+                <li><strong>Приклади:</strong> HTTP, SSH, FTP.</li>
+            </ul>
+        </li>
+        <li><strong>UDP (User Datagram Protocol):</strong>
+            <ul>
+                <li><strong>Без З'єднання:</strong> "Відправив і забув." Без рукостискання.</li>
+                <li><strong>Ненадійний:</strong> Немає повторної передачі втрачених пакетів. Перевага надається швидкості та додаткам реального часу.</li>
+                <li><strong>Приклади:</strong> VoIP, Потокове Відео, DNS-запити, TFTP.</li>
+            </ul>
+        </li>
+    </ul>
+
+    <h2>Протоколи Прикладного Рівня</h2>
+    <ul>
+        <li><strong>Telnet (Порт 23):</strong> Незашифрований віддалений доступ. Вразливий до перехоплення.</li>
+        <li><strong>SSH (Порт 22):</strong> Зашифрований віддалений доступ із використанням ключів RSA.</li>
+        <li><strong>HTTP (Порт 80):</strong> Веб-трафік. Використовує TCP.</li>
+        <li><strong>DNS (Порт 53):</strong> Розділяє імена хостів (наприклад, google.com) на IP-адреси. Використовує UDP для стандартних запитів.</li>
+        <li><strong>DHCP (Порти 67/68):</strong> Призначає IP-конфігурації. Використовує UDP.</li>
+    </ul>
+
+    <h2>Потік Інкапсуляції</h2>
+    <p>Дані рухаються вниз по стеку:</p>
+    <ol>
+        <li><strong>Дані</strong> (Прикладний Рівень)</li>
+        <li><strong>Сегмент</strong> (Транспортний Рівень - додає Порт Джерела/Призначення)</li>
+        <li><strong>Пакет</strong> (Мережевий Рівень - додає IP Джерела/Призначення)</li>
+        <li><strong>Кадр</strong> (Рівень Каналу Передачі Даних - додає MAC Джерела/Призначення)</li>
+        <li><strong>Біти</strong> (Фізичний Рівень)</li>
+    </ol>
+
+        <img src="11.png" alt="Діаграма, що деталізує процес інкапсуляції від Даних до Сегментів, Пакетів та Кадрів">
+
+    <h1 class="chapter-title">Розділ 12: Моделі Мережевої Архітектури</h1>
+
+    <h2>Модель OSI</h2>
+    <p>Модель Взаємодії Відкритих Систем (OSI) — це теоретична основа, що описує мережевий зв'язок у 7 рівнях. "All People Seem To Need Data Processing" є поширеним мнемонічним правилом.</p>
+    <ol reversed>
+        <li><strong>Прикладний (Рівень 7):</strong> Інтерфейс для користувача (HTTP, SMTP).</li>
+        <li><strong>Представлення (Рівень 6):</strong> Шифрування, форматування (JPG, ASCII).</li>
+        <li><strong>Сеансовий (Рівень 5):</strong> Початок/завершення сеансів.</li>
+        <li><strong>Транспортний (Рівень 4):</strong> TCP/UDP, Сегменти, Порти.</li>
+        <li><strong>Мережевий (Рівень 3):</strong> IP-адреси, Пакети, Маршрутизація. (Маршрутизатори).</li>
+        <li><strong>Каналу Передачі Даних (Рівень 2):</strong> MAC-адреси, Кадри, Комутація. (Комутатори).</li>
+        <li><strong>Фізичний (Рівень 1):</strong> Кабелі, біти, напруга. (Хаби).</li>
+    </ol>
+
+    <h2>Модель TCP/IP</h2>
+    <p>Практична модель, що використовується у реальному світі. Вона стискає рівні OSI.</p>
+    <ul>
+        <li><strong>Доступ до Мережі (Рівень Зв'язку):</strong> Поєднує Фізичний рівень та Рівень Каналу Передачі Даних OSI.</li>
+        <li><strong>Інтернет:</strong> Відповідає Мережевому рівню OSI (IP).</li>
+        <li><strong>Транспортний:</strong> Відповідає Транспортному рівню OSI (TCP/UDP).</li>
+        <li><strong>Прикладний:</strong> Поєднує Сеансовий, Представлення та Прикладний рівні OSI.</li>
+    </ul>
+
+    <h2>Основний Висновок</h2>
+    <p>Хоча модель TCP/IP є тим, що фактично побудовано, мережеві інженери використовують термінологію OSI (наприклад, "Це проблема Рівня 3") для усунення несправностей.</p>
+
+     <img src="12.png" alt="Паралельна порівняльна діаграма 7-рівневої моделі OSI та 4-рівневої моделі TCP/IP">
+
+</body>
+</html>
